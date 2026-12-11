@@ -24,6 +24,30 @@
           "value": "猜想问的是，在单分拆 PNim 中，部件为正数且公差为正的每个等差分拆，其 Sprague–Grundy 值是否都达到最长对局步数给出的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "单行时仅有最小部件，单位公差时恰为阶梯。空分拆作为递归终局取零，最长对局闭式适用于目标所构造的所有非空局面。",
+        "correspondence": {
+          "conclusion": "Lean 陈述正常玩法的 Sprague–Grundy 值等于最大部件加行数再减一。原文第三节命题二给出该最长对局长度，故此等式完整表达原文的重性。",
+          "correspondence": "分拆的每个部件等于最小部件加倒序指标乘以公差。列删除统计该列在各行是否存在，行删除保留真子序列，后继总格数下降，因而局面值和等式两端均可逐项对回原文。",
+          "definitions": "第二节给出分拆与正常玩法的递归定义。第三节定义单分拆 PNim 的行列删除、空终局和重性。Lean 在从目标可达的有序正行长列表上实现这些定义。",
+          "hypotheses": "三个自然数均全称量化并独立要求为正，涵盖原文全部正整数取值。非空性及行长次序由列表构造本身保证。",
+          "reviewer": "site-review-uivnthrvHjudFpvmJB4b9HOtLgwyI6B3BrZPS2LxIe4",
+          "scope": "评审对应完整的猜想三。原作者另列猜想二的重矩形区间、问题四的重分拆分类及问题一的值为二的分拆分类。原文命题三和四回答猜想三中的特定参数。",
+          "source_statement": "冻结陈述对应 arXiv 第一版第六节第十四页猜想三，即每个具有正最小部件、正公差和正部件数的等差分拆都是重分拆。"
+        },
+        "dependencies": "数学依据是原论文中分拆及正常玩法值的定义、两类走法与命题二。冻结目标仅导入 Mathlib，自行定义游戏后继和有限集合的最小缺值。",
+        "domains": "冻结命题在自然数中分别要求最小部件、公差和部件数严格大于零，初始局面和所有后继均可用有限正行长列表或空列表表示。",
+        "evidence": {
+          "audit_sha256": "da6181b9a1893028daad68f0d98115dab810654bbcd734c9494dc7ea73ec3d52",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d97a4e217b124c5ee3b5c637a1497d727adc4588d284a4225539f34f884189ae"
+        },
+        "nonvacuity": "三个参数均取一得到含单格的合法局面，所有正性条件同时可满足。删除该格的行或列即达到空终局。",
+        "preparer": "site-publication-96d7e06bed29f0f774c7424c1621e02e2294d121",
+        "reviewer": "site-review-uivnthrvHjudFpvmJB4b9HOtLgwyI6B3BrZPS2LxIe4",
+        "source_sha256": "7e89f0f60163aeff2ceb36a47cb6ed8f8ea50b05b766784adba2cb779e162e90",
+        "target_digest": "eaa6527a3a0baced9572a0c822852769f31d61079cb1ee2a34afb3b97788bef2"
+      },
       "source": {
         "authors": [
           "Eric Gottlieb",
@@ -36,7 +60,7 @@
         "revision": "96d7e06bed29f0f774c7424c1621e02e2294d121",
         "sha256": "7e89f0f60163aeff2ceb36a47cb6ed8f8ea50b05b766784adba2cb779e162e90"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eaa6527a3a0baced9572a0c822852769f31d61079cb1ee2a34afb3b97788bef2"
     }
   }

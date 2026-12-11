@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In 1-PNim under normal play, a position is the Young diagram of a single partition.",
+      "id": "position",
+      "lean_fragment": "abbrev PNimArithmeticProgression.Position := List Nat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A move deletes a nonempty subset of rows or a nonempty subset of columns and closes up the gaps.",
+      "id": "row-moves",
+      "lean_fragment": "def PNimArithmeticProgression.rowMoves (p : PNimArithmeticProgression.Position) : List PNimArithmeticProgression.Position :=\n  p.sublists.filter (fun q => q.length < p.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nonempty subset of columns and closes up the gaps.",
+      "id": "column-moves",
+      "lean_fragment": "def PNimArithmeticProgression.deleteColumns (p deleted : PNimArithmeticProgression.Position) :\n    PNimArithmeticProgression.Position :=\n  (p.map fun n => n - (deleted.filter fun j => j < n).length).filter (· != 0)\n\n/-- Delete a nonempty subset of rows. -/\ndef PNimArithmeticProgression.rowMoves (p : PNimArithmeticProgression.Position) : List PNimArithmeticProgression.Position :=\n  p.sublists.filter (fun q => q.length < p.length)\n\n/-- Delete a nonempty subset of the columns present in the first row. -/\ndef PNimArithmeticProgression.columnMoves (p : PNimArithmeticProgression.Position) :\n    List PNimArithmeticProgression.Position :=\n  ((List.range (p.headD 0)).sublists.filter (· != [])).map (PNimArithmeticProgression.deleteColumns p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty diagram is terminal. The Sprague–Grundy value $G_P$ of a position is the least nonnegative integer missing from the values of all positions reachable in one move. The empty diagram has value zero.",
+      "id": "normal-grundy",
+      "lean_fragment": "def PNimArithmeticProgression.moves (p : PNimArithmeticProgression.Position) : List PNimArithmeticProgression.Position :=\n  (PNimArithmeticProgression.rowMoves p ++ PNimArithmeticProgression.columnMoves p).filter (fun q => q.sum < p.sum)\n\n/-- The 1-PNim Grundy function, recursively evaluated by cell count. -/\ndef PNimArithmeticProgression.grundy : PNimArithmeticProgression.Position → Nat :=\n  (measure List.sum).wf.fix fun p rec =>\n    PNimArithmeticProgression.mex ((PNimArithmeticProgression.moves p).attach.map (fun q => rec q.val (by\n      have hq := q.property\n      simp only [PNimArithmeticProgression.moves, List.mem_filter] at hq\n      have hdecreases : q.val.sum < p.sum := of_decide_eq_true hq.2\n      exact hdecreases))).toFinset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The smallest part $i$, the common difference $s$, and the number of parts $k$ are all positive integers. When $k=1$, the partition has the single part $i$.",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ i s k : Nat, 0 < i → 0 < s → 0 < k →\n    let partition := (List.range k).reverse.map (fun j => i + j * s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice of positive integers $i$, $s$, and $k$, let $\\lambda_{i,s,k}$ be the partition with the $k$ parts $i+js$ in the order $j=k-1,\\ldots,0$.",
+      "id": "progression",
+      "lean_fragment": "let partition := (List.range k).reverse.map (fun j => i + j * s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition is heavy if its Sprague–Grundy value equals the maximum number of moves in a play starting from it. For a nonempty partition with largest part $c$ and $r$ parts, this maximum is $c+r-1$.\n\nFor every choice of positive integers $i$, $s$, and $k$, let $\\lambda_{i,s,k}$ be the partition with the $k$ parts $i+js$ in the order $j=k-1,\\ldots,0$. The conjecture asserts that every $\\lambda_{i,s,k}$ is heavy, or equivalently that\n$$\nG_P(\\lambda_{i,s,k})=i+(k-1)s+k-1.\n$$",
+      "id": "heavy-equality",
+      "lean_fragment": "PNimArithmeticProgression.grundy partition = i + (k - 1) * s + k - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-96d7e06bed29f0f774c7424c1621e02e2294d121",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the row and column deletion moves, takes the smallest missing nonnegative follower value under normal play, and states the resulting equality for every positive smallest part, common difference, and number of parts.",
+      "credit": "Eric Gottlieb, Matjaž Krnc, and Peter Muršič posed Conjecture Three in Section Six. Their Proposition Two gives the longest-play length. Proposition Three covers single rows, and Proposition Four covers common difference one.",
+      "motivation": "The longest possible play gives an upper bound on the Sprague–Grundy value. The conjecture asks whether every partition with positive integer parts in arithmetic progression and positive common difference attains that bound in single-partition PNim.",
+      "statement": "In 1-PNim under normal play, a position is the Young diagram of a single partition. A move deletes a nonempty subset of rows or a nonempty subset of columns and closes up the gaps. The empty diagram is terminal. The Sprague–Grundy value $G_P$ of a position is the least nonnegative integer missing from the values of all positions reachable in one move. The empty diagram has value zero. A partition is heavy if its Sprague–Grundy value equals the maximum number of moves in a play starting from it. For a nonempty partition with largest part $c$ and $r$ parts, this maximum is $c+r-1$.\n\nFor every choice of positive integers $i$, $s$, and $k$, let $\\lambda_{i,s,k}$ be the partition with the $k$ parts $i+js$ in the order $j=k-1,\\ldots,0$. The conjecture asserts that every $\\lambda_{i,s,k}$ is heavy, or equivalently that\n$$\nG_P(\\lambda_{i,s,k})=i+(k-1)s+k-1.\n$$",
+      "title": "Heaviness of arithmetic progression partitions in single-partition PNim"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化行删除和列删除走法，把正常玩法的局面值定义为后继值集合中缺失的最小非负整数，再对任意正的最小部件、公差和部件数陈述重性等式。",
+      "credit": "Eric Gottlieb、Matjaž Krnc 和 Peter Muršič 在第六节提出猜想三。原文命题二给出最长对局步数，命题三涵盖单行，命题四涵盖公差为一的情形。",
+      "motivation": "最长对局步数给出 Sprague–Grundy 值的上界。猜想问的是，在单分拆 PNim 中，部件为正整数且公差为正的每个等差分拆是否都达到这个上界。",
+      "statement": "在 1-PNim 的正常玩法中，一个局面是单个整数分拆的 Young 图。每步可删除任意非空的一组行或任意非空的一组列，并将余下部分合拢。空图是终局。局面的 Sprague–Grundy 值 $G_P$ 是所有一步可达局面的值中未出现的最小非负整数。空图的值为零。若一个分拆的 Sprague–Grundy 值等于从该局面出发一局所能走的最多步数，就称它为重分拆。最大部件为 $c$ 且有 $r$ 个部件的非空分拆，最多可走 $c+r-1$ 步。\n\n对任意正整数 $i$、$s$、$k$，令 $\\lambda_{i,s,k}$ 为由 $k$ 个部件 $i+js$ 按 $j=k-1,\\ldots,0$ 的顺序组成的分拆。猜想断言每个这样的 $\\lambda_{i,s,k}$ 都是重分拆，等价地，\n$$\nG_P(\\lambda_{i,s,k})=i+(k-1)s+k-1.\n$$",
+      "title": "单分拆 PNim 中等差分拆的重性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202233-0BBC-ArithmeticProgressionPartitionsAreHeavy",
+  "review_scope": {
+    "boundary_cases": "单行时仅有最小部件，单位公差时恰为阶梯。空分拆作为递归终局取零，最长对局闭式适用于目标所构造的所有非空局面。",
+    "correspondence": {
+      "conclusion": "Lean 陈述正常玩法的 Sprague–Grundy 值等于最大部件加行数再减一。原文第三节命题二给出该最长对局长度，故此等式完整表达原文的重性。",
+      "correspondence": "分拆的每个部件等于最小部件加倒序指标乘以公差。列删除统计该列在各行是否存在，行删除保留真子序列，后继总格数下降，因而局面值和等式两端均可逐项对回原文。",
+      "definitions": "第二节给出分拆与正常玩法的递归定义。第三节定义单分拆 PNim 的行列删除、空终局和重性。Lean 在从目标可达的有序正行长列表上实现这些定义。",
+      "hypotheses": "三个自然数均全称量化并独立要求为正，涵盖原文全部正整数取值。非空性及行长次序由列表构造本身保证。",
+      "reviewer": "site-review-uivnthrvHjudFpvmJB4b9HOtLgwyI6B3BrZPS2LxIe4",
+      "scope": "评审对应完整的猜想三。原作者另列猜想二的重矩形区间、问题四的重分拆分类及问题一的值为二的分拆分类。原文命题三和四回答猜想三中的特定参数。",
+      "source_statement": "冻结陈述对应 arXiv 第一版第六节第十四页猜想三，即每个具有正最小部件、正公差和正部件数的等差分拆都是重分拆。"
+    },
+    "dependencies": "数学依据是原论文中分拆及正常玩法值的定义、两类走法与命题二。冻结目标仅导入 Mathlib，自行定义游戏后继和有限集合的最小缺值。",
+    "domains": "冻结命题在自然数中分别要求最小部件、公差和部件数严格大于零，初始局面和所有后继均可用有限正行长列表或空列表表示。",
+    "nonvacuity": "三个参数均取一得到含单格的合法局面，所有正性条件同时可满足。删除该格的行或列即达到空终局。",
+    "preparer": "site-publication-96d7e06bed29f0f774c7424c1621e02e2294d121",
+    "reviewer": "site-review-uivnthrvHjudFpvmJB4b9HOtLgwyI6B3BrZPS2LxIe4",
+    "source_sha256": "7e89f0f60163aeff2ceb36a47cb6ed8f8ea50b05b766784adba2cb779e162e90",
+    "target_digest": "eaa6527a3a0baced9572a0c822852769f31d61079cb1ee2a34afb3b97788bef2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric Gottlieb",
+      "Matjaž Krnc",
+      "Peter Muršič"
+    ],
+    "locator": "Section Six, Conjecture Three, page fourteen",
+    "path": "README.md",
+    "prior_credit": "Eric Gottlieb, Matjaž Krnc, and Peter Muršič posed the conjecture. Their Proposition Four proves the case of common difference one.",
+    "revision": "96d7e06bed29f0f774c7424c1621e02e2294d121",
+    "sha256": "7e89f0f60163aeff2ceb36a47cb6ed8f8ea50b05b766784adba2cb779e162e90"
+  },
+  "source_digest": "7e89f0f60163aeff2ceb36a47cb6ed8f8ea50b05b766784adba2cb779e162e90",
+  "sources": {
+    "README.md": {
+      "sha256": "7e89f0f60163aeff2ceb36a47cb6ed8f8ea50b05b766784adba2cb779e162e90"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least natural number missing from a finite set of natural numbers. -/\ndef PNimArithmeticProgression.mex (s : Finset Nat) : Nat :=\n  (Finset.range (s.card + 1) \\ s).min' (by\n    apply Finset.sdiff_nonempty.mpr\n    intro h\n    have hc := Finset.card_le_card h\n    simp only [Finset.card_range] at hc\n    omega)\n\n/-- A partition is represented by its nonincreasing positive row lengths. -/\nabbrev PNimArithmeticProgression.Position := List Nat\n\n/-- Delete the indicated zero-based diagram columns and merge what remains. -/\ndef PNimArithmeticProgression.deleteColumns (p deleted : PNimArithmeticProgression.Position) :\n    PNimArithmeticProgression.Position :=\n  (p.map fun n => n - (deleted.filter fun j => j < n).length).filter (· != 0)\n\n/-- Delete a nonempty subset of rows. -/\ndef PNimArithmeticProgression.rowMoves (p : PNimArithmeticProgression.Position) : List PNimArithmeticProgression.Position :=\n  p.sublists.filter (fun q => q.length < p.length)\n\n/-- Delete a nonempty subset of the columns present in the first row. -/\ndef PNimArithmeticProgression.columnMoves (p : PNimArithmeticProgression.Position) :\n    List PNimArithmeticProgression.Position :=\n  ((List.range (p.headD 0)).sublists.filter (· != [])).map (PNimArithmeticProgression.deleteColumns p)\n\n/-- All 1-PNim followers. The sum filter is redundant on positive partitions. -/\ndef PNimArithmeticProgression.moves (p : PNimArithmeticProgression.Position) : List PNimArithmeticProgression.Position :=\n  (PNimArithmeticProgression.rowMoves p ++ PNimArithmeticProgression.columnMoves p).filter (fun q => q.sum < p.sum)\n\n/-- The 1-PNim Grundy function, recursively evaluated by cell count. -/\ndef PNimArithmeticProgression.grundy : PNimArithmeticProgression.Position → Nat :=\n  (measure List.sum).wf.fix fun p rec =>\n    PNimArithmeticProgression.mex ((PNimArithmeticProgression.moves p).attach.map (fun q => rec q.val (by\n      have hq := q.property\n      simp only [PNimArithmeticProgression.moves, List.mem_filter] at hq\n      have hdecreases : q.val.sum < p.sum := of_decide_eq_true hq.2\n      exact hdecreases))).toFinset\n\n/-- Conjecture three for all positive parameters of the progression. -/\ndef wishpool_target_prop : Prop :=\n  ∀ i s k : Nat, 0 < i → 0 < s → 0 < k →\n    let partition := (List.range k).reverse.map (fun j => i + j * s)\n    PNimArithmeticProgression.grundy partition = i + (k - 1) * s + k - 1\n",
+    "state": "preparing",
+    "target_digest": "eaa6527a3a0baced9572a0c822852769f31d61079cb1ee2a34afb3b97788bef2"
+  },
+  "target_id": "proposition"
+}
