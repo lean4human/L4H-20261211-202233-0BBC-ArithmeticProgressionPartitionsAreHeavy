@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202233-0BBC-ArithmeticProgressionPartitionsAreHeavy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In 1-PNim under normal play, a position is the Young diagram of a single partition. A move deletes a nonempty subset of rows or a nonempty subset of columns and closes up the gaps. The empty diagram is terminal. The Sprague–Grundy value $G_P$ of a position is the least nonnegative integer missing from the values of all positions reachable in one move. The empty diagram has value zero. A partition is heavy if its Sprague–Grundy value equals the maximum number of moves in a play starting from it. For a nonempty partition with largest part $c$ and $r$ parts, this maximum is $c+r-1$.\n\nFor every choice of positive integers $i$, $s$, and $k$, let $\\lambda_{i,s,k}$ be the partition with the $k$ parts $i+js$ in the order $j=k-1,\\ldots,0$. The conjecture asserts that every $\\lambda_{i,s,k}$ is heavy, or equivalently that\n$$\nG_P(\\lambda_{i,s,k})=i+(k-1)s+k-1.\n$$",
+          "title": "Heaviness of arithmetic progression partitions in single-partition PNim",
+          "value": "The conjecture asks whether every arithmetic progression of positive parts with positive common difference attains the longest-play bound on Sprague–Grundy values in single-partition PNim."
+        },
+        "zh": {
+          "statement": "在 1-PNim 的正常玩法中，一个局面是单个整数分拆的 Young 图。每步可删除任意非空的一组行或任意非空的一组列，并将余下部分合拢。空图是终局。局面的 Sprague–Grundy 值 $G_P$ 是所有一步可达局面的值中未出现的最小非负整数。空图的值为零。若一个分拆的 Sprague–Grundy 值等于从该局面出发一局所能走的最多步数，就称它为重分拆。最大部件为 $c$ 且有 $r$ 个部件的非空分拆，最多可走 $c+r-1$ 步。\n\n对任意正整数 $i$、$s$、$k$，令 $\\lambda_{i,s,k}$ 为由 $k$ 个部件 $i+js$ 按 $j=k-1,\\ldots,0$ 的顺序组成的分拆。猜想断言每个这样的 $\\lambda_{i,s,k}$ 都是重分拆，等价地，\n$$\nG_P(\\lambda_{i,s,k})=i+(k-1)s+k-1.\n$$",
+          "title": "单分拆 PNim 中等差分拆的重性",
+          "value": "猜想问的是，在单分拆 PNim 中，部件为正数且公差为正的每个等差分拆，其 Sprague–Grundy 值是否都达到最长对局步数给出的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric Gottlieb",
+          "Matjaž Krnc",
+          "Peter Muršič"
+        ],
+        "locator": "Section Six, Conjecture Three, page fourteen",
+        "path": "README.md",
+        "prior_credit": "Eric Gottlieb, Matjaž Krnc, and Peter Muršič posed the conjecture. Their Proposition Four proves the case of common difference one.",
+        "revision": "96d7e06bed29f0f774c7424c1621e02e2294d121",
+        "sha256": "7e89f0f60163aeff2ceb36a47cb6ed8f8ea50b05b766784adba2cb779e162e90"
+      },
+      "state": "preparing",
+      "target_digest": "eaa6527a3a0baced9572a0c822852769f31d61079cb1ee2a34afb3b97788bef2"
+    }
+  }
 }
